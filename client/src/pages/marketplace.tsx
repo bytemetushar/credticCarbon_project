@@ -12,9 +12,17 @@ export default function Marketplace() {
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("price");
 
-  const { data: credits = [], isLoading } = useQuery<CarbonCredit[]>({
+  const { data: credits = [], isLoading, error } = useQuery<CarbonCredit[]>({
     queryKey: ["/api/carbon-credits"],
   });
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-red-500">Error loading credits: {(error as Error).message}</div>
+      </div>
+    );
+  }
 
 
 
@@ -39,15 +47,15 @@ export default function Marketplace() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-12">
           <div>
             <h1 className="text-3xl font-bold text-charcoal mb-2">Carbon Credits Marketplace</h1>
             <p className="text-gray-600">Browse verified carbon credits from trusted sellers worldwide</p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Select value={typeFilter} onValueChange={setTypeFilter}>
+          <div className="flex flex-col text-black sm:flex-row gap-4 w-full sm:w-auto">
+            <Select value={typeFilter} onValueChange={setTypeFilter} >
               <SelectTrigger className="w-full sm:w-48">
                 <SelectValue placeholder="Filter by type" />
               </SelectTrigger>
@@ -105,7 +113,7 @@ export default function Marketplace() {
               ))}
             </div>
             <div className="text-center mt-12">
-              <Button variant="outline" className="w-full sm:w-auto hover:bg-gray-700">Load More Credits</Button>
+              <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-white">Load More Credits</Button>
             </div>
           </>
         ) : (

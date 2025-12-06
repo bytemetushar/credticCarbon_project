@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary to-gray-600 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -35,7 +35,7 @@ export default function Home() {
                 Trade Carbon Credits with Confidence
               </h2>
               <p className="text-xl mb-8 text-green-100">
-                Connect with verified sellers, track your ESG impact, and build a sustainable 
+                Connect with verified sellers, track your ESG impact, and build a sustainable
                 future through transparent carbon credit trading.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -45,7 +45,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <Link href="/services">
-                  <Button variant="outline" className="border-2 border-white text-white px-8 py-3 bg-transaprent hover:bg-green-700 hover:text-primary">
+                  <Button variant="outline" className="border-2 border-white text-white px-8 py-3 bg-transparent hover:bg-white hover:text-primary">
                     Learn More
                   </Button>
                 </Link>
@@ -104,7 +104,7 @@ export default function Home() {
               <p className="text-gray-600">Browse verified carbon credits from trusted sellers worldwide</p>
             </div>
             <Link href="/marketplace">
-              <Button variant="outline" className="hover:bg-yellow-600">View All Credits</Button>
+              <Button variant="outline" className="hover:bg-primary hover:text-white">View All Credits</Button>
             </Link>
           </div>
 
@@ -137,7 +137,7 @@ export default function Home() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-3xl font-bold text-charcoal mb-12 text-center">Portfolio Overview</h3>
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <Card>
@@ -178,10 +178,9 @@ export default function Home() {
                           <div className="text-xs text-gray-400">{activity.date}</div>
                         </div>
                         <div className="text-right">
-                          <div className={`font-semibold ${
-                            activity.type === 'purchase' ? 'text-primary' :
-                            activity.type === 'sale' ? 'text-accent' : 'text-success'
-                          }`}>
+                          <div className={`font-semibold ${activity.type === 'purchase' ? 'text-primary' :
+                              activity.type === 'sale' ? 'text-accent' : 'text-success'
+                            }`}>
                             {activity.amount}
                           </div>
                         </div>

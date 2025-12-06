@@ -4,13 +4,12 @@ import { MessageCircle, ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CartModal from "@/components/cart-modal";
 import { useCartContext } from "@/contexts/cart-context";
-import { useNavigate } from "react-router-dom";
+
 
 export default function Header() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isCartOpen, setIsCartOpen] = useState(false);
   const { cartItems, removeFromCart, updateQuantity, updateDuration, clearCart, getCartItemCount } = useCartContext();
-  const navigate = useNavigate();
 
   const navigation = [
     { name: "Marketplace", href: "/marketplace" },
@@ -34,11 +33,10 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-2 sm:px-1 sm:py-1 text-sm font-medium transition-colors ${
-                    location === item.href
+                  className={`px-3 py-2 sm:px-1 sm:py-1 text-sm font-medium transition-colors ${location === item.href
                       ? "text-primary border-b-2 border-primary"
                       : "text-charcoal hover:text-primary"
-                  }`}
+                    }`}
                 >
                   {item.name}
                 </Link>
@@ -50,7 +48,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate("/contact")}
+              onClick={() => setLocation("/contact")}
               className="text-charcoal hover:text-primary transition-colors"
             >
               <MessageCircle className="h-5 w-5" />
@@ -76,7 +74,7 @@ export default function Header() {
         </div>
 
       </div>
-      
+
       <CartModal
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}

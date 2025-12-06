@@ -14,7 +14,7 @@ interface CarbonCreditCardProps {
 export default function CarbonCreditCard({ credit }: CarbonCreditCardProps) {
   const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
   const { addToCart } = useCartContext();
-  
+
   // Generate mock chart data based on credit price
   const basePrice = parseFloat(credit.price);
   const mockData = [
@@ -51,7 +51,7 @@ export default function CarbonCreditCard({ credit }: CarbonCreditCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+    <Card className="overflow-hidden hover:shadow-lg transition-shadow bg-white">
       <img
         src={credit.imageUrl}
         alt={credit.name}
@@ -64,9 +64,9 @@ export default function CarbonCreditCard({ credit }: CarbonCreditCardProps) {
             {credit.verification}
           </Badge>
         </div>
-        
+
         <p className="text-gray-600 text-sm mb-4">{credit.description}</p>
-        
+
         <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
           <div>
             <span className="text-gray-500">Type:</span>
@@ -101,19 +101,19 @@ export default function CarbonCreditCard({ credit }: CarbonCreditCardProps) {
             <Button
               variant="outline"
               onClick={() => addToCart(credit)}
-              className="text-primary border-primary w-full sm:w-auto hover:bg-blue-400"
+              className="text-primary border-primary w-full sm:w-auto hover:bg-primary/10"
             >
               Add to Cart
             </Button>
             <Button
               onClick={() => setIsPurchaseModalOpen(true)}
-              className="bg-yellow-800 text-white w-full sm:w-auto hover:bg-yellow-600"
+              className="bg-yellow-800 text-white w-full sm:w-auto hover:bg-yellow-600 hover:text-white"
             >
               Buy Now
             </Button>
           </div>
         </div>
-        
+
         <PurchaseModal
           credit={credit}
           isOpen={isPurchaseModalOpen}
